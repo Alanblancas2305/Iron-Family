@@ -1,0 +1,123 @@
+/* Adornos sin eventos de puntero. El administrador no importa este tema. */
+.public-site :is(.plan-card, .plans-invite-action) { position: relative; }
+.public-site :is(.membership-box, .schedule-card, .plans-invite-action, .comment-box, .plan-card, .coach-carousel)::after,
+.public-site .modality-card::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  inset: -14px -3px auto;
+  height: 28px;
+  background: url('/navidad/nieve.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px #00133055);
+}
+.public-site :is(.schedule-card:nth-child(even), .comment-box, .plan-card:nth-child(odd))::after {
+  transform: scaleX(-1);
+  height: 24px;
+  top: -12px;
+}
+.public-site .modality-card::before { top: -7px; }
+.public-site .plan-card::after { inset-inline: 6px; }
+.public-site .coach-carousel::after { inset-inline: 0; }
+
+/* El marco tiene las proporciones de la foto, incluso en el carrusel estrecho. */
+.public-site .coach-portrait { padding: 0; background: #030202; }
+.retrato-navidad {
+  position: absolute;
+  display: block;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: center top;
+  transition: transform .7s ease;
+}
+.public-site .coach-portrait .retrato-navidad img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center top;
+  transform: none;
+}
+.coach-portrait.is-active .retrato-navidad { transform: translateX(-50%) scale(1.025); }
+.retrato-navidad::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: 460 / 306;
+  background: url('/navidad/gorro.png') center / contain no-repeat;
+  transform: rotate(var(--angle));
+  filter: brightness(.62) drop-shadow(0 2px 2px #0007);
+  transition: filter .55s;
+}
+.is-active .retrato-navidad::after { filter: drop-shadow(0 2px 2px #0008); }
+.retrato-navidad:has([src$="coach2.PNG"]) {
+  height: 91%; top: 9%; left: 46%; --x: 41.3%; --y: -8%; --w: 30.5%; --angle: 5deg;
+}
+.retrato-navidad:has([src$="coach3.PNG"]) {
+  aspect-ratio: 3 / 4; --x: 33%; --y: 2.7%; --w: 26.5%; --angle: -14deg;
+}
+.retrato-navidad:has([src$="coach4.PNG"]) {
+  height: 94%; top: 6%; --x: 34%; --y: -4.5%; --w: 29.5%; --angle: 8deg;
+}
+.retrato-navidad:has([src$="coach1.PNG"]) {
+  --x: 33.6%; --y: 14.6%; --w: 29%; --angle: -8deg;
+}
+.public-site .coach-portrait .retrato-navidad img { object-fit: contain; }
+.nevada {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9;
+  contain: strict;
+}
+.nevada::before, .nevada::after {
+  content: "";
+  position: absolute;
+  inset: -440px -100px 0;
+  background-image:
+    radial-gradient(circle at 9% 13%, #fff9 1px, transparent 2px),
+    radial-gradient(circle at 48% 36%, #fff8 .8px, transparent 1.6px),
+    radial-gradient(circle at 29% 84%, #fff6 1.3px, transparent 2.6px),
+    radial-gradient(circle at 83% 55%, #fff7 1px, transparent 1.9px),
+    radial-gradient(circle at 65% 90%, #fff9 .6px, transparent 1.4px),
+    radial-gradient(circle at 92% 4%, #fff6 1.6px, transparent 3px);
+  background-size: 289px 420px;
+  animation: nevar 10s linear infinite;
+}
+.nevada::after {
+  background-size: 198px 270px;
+  opacity: .55;
+  animation: nevar 13s linear -5s infinite reverse;
+  --inicio: translate3d(0,270px,0);
+  --fin: translate3d(0,0,0);
+  --medio: translate3d(-23px,135px,0);
+}
+@keyframes nevar {
+  from { transform: var(--inicio, translate3d(0,0,0)); }
+  50% { transform: var(--medio, translate3d(32px,210px,0)); }
+  to { transform: var(--fin, translate3d(0,420px,0)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nevada::before, .nevada::after { animation: none; }
+  .retrato-navidad, .retrato-navidad::after { transition: none; }
+  .coach-portrait.is-active .retrato-navidad { transform: translateX(-50%); }
+}
+.public-site :is(.membership-box, .comment-box, .schedule-card, .plans-invite-action, .modality-card, .coach-carousel) {
+  position: relative;
+  z-index: 10;
+}
+
+/* Deja visible la base de la maleta al final de la portada. */
+.public-site .panther-athlete img {
+  mask-image: linear-gradient(#000 97%, transparent 100%);
+}
+@media (min-width: 801px) {
+  .public-site .panther-athlete { bottom: 0; height: 99%; }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 38" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="ice" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".36" stop-color="#f5faff"/>
+   <stop offset=".61" stop-color="#c6daea"/><stop offset="1" stop-color="#91abc4"/>
+  </linearGradient>
+  <path id="drift" d="M1 19 Q2 11 19 11 Q33 4 56 7 Q85 -1 111 8 Q135 6 149 12 Q186 11 205 15 Q226 12 244 13 Q269 5 299 11 Q326 9 349 14 Q365 16 389 12 Q417 6 440 10 Q454 5 479 8 Q503 0 527 7 Q555 5 571 11 Q598 8 599 18 Q600 28 593 27 C585 26 594 18 581 20 Q567 23 544 20 Q532 19 528 23 C522 27 525 35 519 35 C512 35 519 23 509 22 Q486 24 470 20 Q444 17 409 21 Q390 24 373 20 Q342 18 312 21 Q297 25 276 21 Q257 18 245 21 C235 23 242 30 235 30 C229 30 234 21 225 21 Q200 18 185 20 Q158 24 135 20 Q124 18 118 22 Q105 27 91 22 Q75 18 58 22 C44 25 53 36 44 36 C36 35 45 22 32 21 Q18 20 12 25 Q0 31 1 19Z"/>
+ </defs>
+ <use href="#drift" fill="url(#ice)"/>
+ <path fill="white" d="M15 15 Q39 7 57 9 Q83 1 112 10 Q126 8 142 14 Q84 9 15 15 M441 13 Q484 7 479 10 Q504 2 529 9 Q551 8 567 13 Q514 9 441 13"/>
+</svg>
